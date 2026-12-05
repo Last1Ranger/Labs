@@ -36,3 +36,7 @@ python -m jupyterlab
 - Покупатели торгового центра. [Mall_Customers.csv](https://raw.githubusercontent.com/lucko515/clustering-python/master/Customer%20in%20Mall%20clusterng/Mall_Customers.csv)
 - Учебный набор Boston Housing. [scikit-learn 1.1.3](https://raw.githubusercontent.com/scikit-learn/scikit-learn/1.1.3/sklearn/datasets/data/boston_house_prices.csv)
 - Наборы изображений. [MNIST](https://keras.io/api/datasets/mnist/) · [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html)
+
+## Операционные системы
+
+[Шесть практических работ по ОС — исходный код, результаты запусков и отчёты в PDF](operating-systems/).
