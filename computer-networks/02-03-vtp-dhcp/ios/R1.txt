@@ -1,0 +1,48 @@
+enable
+configure terminal
+hostname R1
+interface GigabitEthernet0/0
+ no shutdown
+exit
+interface GigabitEthernet0/0.25
+ encapsulation dot1Q 25
+ ip address 192.168.25.1 255.255.255.0
+exit
+ip dhcp excluded-address 192.168.25.1 192.168.25.10
+ip dhcp pool DEVELOPERS
+ network 192.168.25.0 255.255.255.0
+ default-router 192.168.25.1
+ dns-server 8.8.8.8
+exit
+interface GigabitEthernet0/0.78
+ encapsulation dot1Q 78
+ ip address 192.168.78.1 255.255.255.0
+exit
+ip dhcp excluded-address 192.168.78.1 192.168.78.10
+ip dhcp pool SALES
+ network 192.168.78.0 255.255.255.0
+ default-router 192.168.78.1
+ dns-server 8.8.8.8
+exit
+interface GigabitEthernet0/0.103
+ encapsulation dot1Q 103 native
+ ip address 192.168.103.1 255.255.255.0
+exit
+ip dhcp excluded-address 192.168.103.1 192.168.103.10
+ip dhcp pool GUEST
+ network 192.168.103.0 255.255.255.0
+ default-router 192.168.103.1
+ dns-server 8.8.8.8
+exit
+interface GigabitEthernet0/0.53
+ encapsulation dot1Q 53
+ ip address 192.168.53.1 255.255.255.0
+exit
+ip dhcp excluded-address 192.168.53.1 192.168.53.10
+ip dhcp pool MANAGEMENT
+ network 192.168.53.0 255.255.255.0
+ default-router 192.168.53.1
+ dns-server 8.8.8.8
+exit
+end
+write memory

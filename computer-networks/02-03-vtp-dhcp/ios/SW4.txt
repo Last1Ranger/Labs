@@ -1,0 +1,36 @@
+enable
+configure terminal
+hostname SW4
+enable secret SwitchPass123
+service password-encryption
+vtp domain CompanyNet
+vtp password VTPpass123
+vtp version 2
+vtp mode client
+line console 0
+ password console123
+ login
+exit
+line vty 0 15
+ password vty123
+ login
+exit
+interface FastEthernet0/1
+ switchport mode trunk
+ switchport trunk native vlan 103
+ no shutdown
+exit
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 53
+ spanning-tree portfast
+ no shutdown
+exit
+interface FastEthernet0/3
+ switchport mode access
+ switchport access vlan 53
+ spanning-tree portfast
+ no shutdown
+exit
+end
+write memory

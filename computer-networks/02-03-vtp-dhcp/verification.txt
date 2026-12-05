@@ -1,0 +1,103 @@
+Проверка на отдельном стенде Linux (QEMU, сетевые пространства имён).
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.168.25.83, server 192.168.25.1
+udhcpc: lease of 192.168.25.83 obtained from 192.168.25.1, lease time 3600
+LEASE PC0 192.168.25.83 192.168.25.1 8.8.8.8
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.168.25.22, server 192.168.25.1
+udhcpc: lease of 192.168.25.22 obtained from 192.168.25.1, lease time 3600
+LEASE PC1 192.168.25.22 192.168.25.1 8.8.8.8
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.168.78.158, server 192.168.78.1
+udhcpc: lease of 192.168.78.158 obtained from 192.168.78.1, lease time 3600
+LEASE PC2 192.168.78.158 192.168.78.1 8.8.8.8
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.168.78.108, server 192.168.78.1
+udhcpc: lease of 192.168.78.108 obtained from 192.168.78.1, lease time 3600
+LEASE PC3 192.168.78.108 192.168.78.1 8.8.8.8
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.168.103.197, server 192.168.103.1
+udhcpc: lease of 192.168.103.197 obtained from 192.168.103.1, lease time 3600
+LEASE PC4 192.168.103.197 192.168.103.1 8.8.8.8
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.168.103.149, server 192.168.103.1
+udhcpc: lease of 192.168.103.149 obtained from 192.168.103.1, lease time 3600
+LEASE PC5 192.168.103.149 192.168.103.1 8.8.8.8
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.168.53.34, server 192.168.53.1
+udhcpc: lease of 192.168.53.34 obtained from 192.168.53.1, lease time 3600
+LEASE PC6 192.168.53.34 192.168.53.1 8.8.8.8
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.168.53.243, server 192.168.53.1
+udhcpc: lease of 192.168.53.243 obtained from 192.168.53.1, lease time 3600
+LEASE PC7 192.168.53.243 192.168.53.1 8.8.8.8
+PASS PC0 PC1
+PASS PC0 PC2
+PASS PC0 PC3
+PASS PC0 PC4
+PASS PC0 PC5
+PASS PC0 PC6
+PASS PC0 PC7
+PASS PC1 PC0
+PASS PC1 PC2
+PASS PC1 PC3
+PASS PC1 PC4
+PASS PC1 PC5
+PASS PC1 PC6
+PASS PC1 PC7
+PASS PC2 PC0
+PASS PC2 PC1
+PASS PC2 PC3
+PASS PC2 PC4
+PASS PC2 PC5
+PASS PC2 PC6
+PASS PC2 PC7
+PASS PC3 PC0
+PASS PC3 PC1
+PASS PC3 PC2
+PASS PC3 PC4
+PASS PC3 PC5
+PASS PC3 PC6
+PASS PC3 PC7
+PASS PC4 PC0
+PASS PC4 PC1
+PASS PC4 PC2
+PASS PC4 PC3
+PASS PC4 PC5
+PASS PC4 PC6
+PASS PC4 PC7
+PASS PC5 PC0
+PASS PC5 PC1
+PASS PC5 PC2
+PASS PC5 PC3
+PASS PC5 PC4
+PASS PC5 PC6
+PASS PC5 PC7
+PASS PC6 PC0
+PASS PC6 PC1
+PASS PC6 PC2
+PASS PC6 PC3
+PASS PC6 PC4
+PASS PC6 PC5
+PASS PC6 PC7
+PASS PC7 PC0
+PASS PC7 PC1
+PASS PC7 PC2
+PASS PC7 PC3
+PASS PC7 PC4
+PASS PC7 PC5
+PASS PC7 PC6

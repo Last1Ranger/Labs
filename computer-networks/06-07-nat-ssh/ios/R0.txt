@@ -1,0 +1,80 @@
+enable
+configure terminal
+hostname R0
+interface GigabitEthernet0/0
+ ip address 192.168.20.2 255.255.255.0
+ no shutdown
+exit
+interface GigabitEthernet0/1
+ ip address 10.0.10.2 255.255.255.0
+ no shutdown
+exit
+interface GigabitEthernet0/2
+ ip address 172.16.10.2 255.255.255.0
+ no shutdown
+exit
+router rip
+ version 2
+ no auto-summary
+ network 192.168.20.0
+ redistribute ospf 1 metric 2
+ redistribute static metric 2
+ default-information originate
+exit
+router ospf 1
+ router-id 10.255.0.1
+ network 172.16.10.0 0.0.0.255 area 0
+ redistribute rip subnets
+ redistribute static subnets
+ default-information originate
+exit
+ip route 10.0.1.0 255.255.255.0 10.0.10.1
+ip route 10.0.2.0 255.255.255.0 10.0.10.1
+interface Serial0/0/0
+ ip address 203.0.113.1 255.255.255.252
+ clock rate 2000000
+ no shutdown
+exit
+ip domain-name company.local
+username admin privilege 15 secret SecurePass2025
+enable secret Enable$2025
+service password-encryption
+banner motd #Authorized lab users only#
+no ip domain-lookup
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line vty 0 4
+ login local
+ transport input ssh
+exit
+interface GigabitEthernet0/0
+ ip nat inside
+exit
+interface GigabitEthernet0/1
+ ip nat inside
+exit
+interface GigabitEthernet0/2
+ ip nat inside
+exit
+interface Serial0/0/0
+ ip nat outside
+exit
+ip access-list standard NAT_INTERNAL
+ permit 192.168.1.0 0.0.0.255
+ permit 192.168.2.0 0.0.0.255
+ permit 192.168.3.0 0.0.0.255
+ permit 10.0.1.0 0.0.0.255
+ permit 10.0.2.0 0.0.0.255
+ permit 172.16.2.0 0.0.0.255
+ permit 172.16.3.0 0.0.0.255
+ permit 172.16.1.0 0.0.0.255
+ permit 192.168.10.0 0.0.0.255
+ permit 192.168.20.0 0.0.0.255
+ permit 172.16.10.0 0.0.0.255
+ permit 172.16.20.0 0.0.0.255
+ permit 10.0.10.0 0.0.0.255
+exit
+ip nat inside source list NAT_INTERNAL interface Serial0/0/0 overload
+ip route 0.0.0.0 0.0.0.0 203.0.113.2
+end
+write memory

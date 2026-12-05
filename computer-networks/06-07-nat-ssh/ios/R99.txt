@@ -1,0 +1,12 @@
+enable
+configure terminal
+hostname R99
+interface Serial0/0/0
+ ip address 203.0.113.2 255.255.255.252
+ no shutdown
+exit
+interface Loopback0
+ ip address 8.8.8.8 255.255.255.255
+exit
+end
+write memory

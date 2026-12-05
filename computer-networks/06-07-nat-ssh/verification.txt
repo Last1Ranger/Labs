@@ -1,0 +1,110 @@
+Независимый стенд Linux. NAT на R0, наблюдение запросов на R99.
+PAT PASS PC0
+PAT PASS PC1
+PAT PASS PC2
+PAT PASS PC3
+PAT PASS PC4
+PAT PASS PC5
+PAT PASS PC6
+PAT PASS PC7
+12:37:53.935346 IP 192.168.1.10 > 8.8.8.8: ICMP echo request, id 3577, seq 1, length 64
+12:37:53.940699 IP 8.8.8.8 > 192.168.1.10: ICMP echo reply, id 3577, seq 1, length 64
+12:37:53.939041 IP 203.0.113.1 > 8.8.8.8: ICMP echo request, id 3577, seq 1, length 64
+12:37:53.940393 IP 8.8.8.8 > 203.0.113.1: ICMP echo reply, id 3577, seq 1, length 64
+12:37:53.975913 IP 203.0.113.1 > 8.8.8.8: ICMP echo request, id 3578, seq 1, length 64
+12:37:53.976069 IP 8.8.8.8 > 203.0.113.1: ICMP echo reply, id 3578, seq 1, length 64
+12:37:54.011035 IP 203.0.113.1 > 8.8.8.8: ICMP echo request, id 3579, seq 1, length 64
+12:37:54.011115 IP 8.8.8.8 > 203.0.113.1: ICMP echo reply, id 3579, seq 1, length 64
+12:37:54.033067 IP 203.0.113.1 > 8.8.8.8: ICMP echo request, id 3580, seq 1, length 64
+12:37:54.033143 IP 8.8.8.8 > 203.0.113.1: ICMP echo reply, id 3580, seq 1, length 64
+12:37:54.058099 IP 203.0.113.1 > 8.8.8.8: ICMP echo request, id 3581, seq 1, length 64
+12:37:54.058178 IP 8.8.8.8 > 203.0.113.1: ICMP echo reply, id 3581, seq 1, length 64
+12:37:54.082367 IP 203.0.113.1 > 8.8.8.8: ICMP echo request, id 3582, seq 1, length 64
+12:37:54.082434 IP 8.8.8.8 > 203.0.113.1: ICMP echo reply, id 3582, seq 1, length 64
+12:37:54.105606 IP 203.0.113.1 > 8.8.8.8: ICMP echo request, id 3583, seq 1, length 64
+12:37:54.105676 IP 8.8.8.8 > 203.0.113.1: ICMP echo reply, id 3583, seq 1, length 64
+12:37:54.129547 IP 203.0.113.1 > 8.8.8.8: ICMP echo request, id 3584, seq 1, length 64
+12:37:54.129611 IP 8.8.8.8 > 203.0.113.1: ICMP echo reply, id 3584, seq 1, length 64
+Chain POSTROUTING (policy ACCEPT 2 packets, 360 bytes)
+    pkts      bytes target     prot opt in     out     source               destination
+       1       84 SNAT       all  --  *      ext0    192.168.1.0/24       0.0.0.0/0            to:203.0.113.1
+       1       84 SNAT       all  --  *      ext0    192.168.2.0/24       0.0.0.0/0            to:203.0.113.1
+       1       84 SNAT       all  --  *      ext0    192.168.3.0/24       0.0.0.0/0            to:203.0.113.1
+       0        0 SNAT       all  --  *      ext0    192.168.10.0/24      0.0.0.0/0            to:203.0.113.1
+       0        0 SNAT       all  --  *      ext0    192.168.20.0/24      0.0.0.0/0            to:203.0.113.1
+       1       84 SNAT       all  --  *      ext0    10.0.1.0/24          0.0.0.0/0            to:203.0.113.1
+       1       84 SNAT       all  --  *      ext0    10.0.2.0/24          0.0.0.0/0            to:203.0.113.1
+       0        0 SNAT       all  --  *      ext0    10.0.10.0/24         0.0.0.0/0            to:203.0.113.1
+       1       84 SNAT       all  --  *      ext0    172.16.1.0/24        0.0.0.0/0            to:203.0.113.1
+       1       84 SNAT       all  --  *      ext0    172.16.2.0/24        0.0.0.0/0            to:203.0.113.1
+       1       84 SNAT       all  --  *      ext0    172.16.3.0/24        0.0.0.0/0            to:203.0.113.1
+       0        0 SNAT       all  --  *      ext0    172.16.10.0/24       0.0.0.0/0            to:203.0.113.1
+       0        0 SNAT       all  --  *      ext0    172.16.20.0/24       0.0.0.0/0            to:203.0.113.1
+
+Проверка SSH с PC0 по паролю, результат id -un
+admin
+SSH PASS R0 192.168.20.2
+admin
+SSH PASS R1 192.168.1.1
+admin
+SSH PASS R3 10.0.10.1
+admin
+SSH PASS R4 172.16.10.1
+
+Внутренние проверки после включения NAT
+PASS PC0 PC1
+PASS PC0 PC2
+PASS PC0 PC3
+PASS PC0 PC4
+PASS PC0 PC5
+PASS PC0 PC6
+PASS PC0 PC7
+PASS PC1 PC0
+PASS PC1 PC2
+PASS PC1 PC3
+PASS PC1 PC4
+PASS PC1 PC5
+PASS PC1 PC6
+PASS PC1 PC7
+PASS PC2 PC0
+PASS PC2 PC1
+PASS PC2 PC3
+PASS PC2 PC4
+PASS PC2 PC5
+PASS PC2 PC6
+PASS PC2 PC7
+PASS PC3 PC0
+PASS PC3 PC1
+PASS PC3 PC2
+PASS PC3 PC4
+PASS PC3 PC5
+PASS PC3 PC6
+PASS PC3 PC7
+PASS PC4 PC0
+PASS PC4 PC1
+PASS PC4 PC2
+PASS PC4 PC3
+PASS PC4 PC5
+PASS PC4 PC6
+PASS PC4 PC7
+PASS PC5 PC0
+PASS PC5 PC1
+PASS PC5 PC2
+PASS PC5 PC3
+PASS PC5 PC4
+PASS PC5 PC6
+PASS PC5 PC7
+PASS PC6 PC0
+PASS PC6 PC1
+PASS PC6 PC2
+PASS PC6 PC3
+PASS PC6 PC4
+PASS PC6 PC5
+PASS PC6 PC7
+PASS PC7 PC0
+PASS PC7 PC1
+PASS PC7 PC2
+PASS PC7 PC3
+PASS PC7 PC4
+PASS PC7 PC5
+PASS PC7 PC6

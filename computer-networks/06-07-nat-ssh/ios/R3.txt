@@ -1,0 +1,30 @@
+enable
+configure terminal
+hostname R3
+interface GigabitEthernet0/0
+ ip address 10.0.1.1 255.255.255.0
+ no shutdown
+exit
+interface GigabitEthernet0/1
+ ip address 10.0.2.1 255.255.255.0
+ no shutdown
+exit
+interface GigabitEthernet0/2
+ ip address 10.0.10.1 255.255.255.0
+ no shutdown
+exit
+ip route 0.0.0.0 0.0.0.0 10.0.10.2
+ip domain-name company.local
+username admin privilege 15 secret SecurePass2025
+enable secret Enable$2025
+service password-encryption
+banner motd #Authorized lab users only#
+no ip domain-lookup
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line vty 0 4
+ login local
+ transport input ssh
+exit
+end
+write memory

@@ -1,0 +1,56 @@
+enable
+configure terminal
+hostname SW-Server
+enable secret SwitchPass123
+service password-encryption
+vtp domain CompanyNet
+vtp password VTPpass123
+vtp version 2
+vtp mode server
+line console 0
+ password console123
+ login
+exit
+line vty 0 15
+ password vty123
+ login
+exit
+vlan 25
+ name Developers
+exit
+vlan 78
+ name Sales
+exit
+vlan 103
+ name Guest
+exit
+vlan 53
+ name Management
+exit
+interface FastEthernet0/1
+ switchport mode trunk
+ switchport trunk native vlan 103
+ no shutdown
+exit
+interface FastEthernet0/2
+ switchport mode trunk
+ switchport trunk native vlan 103
+ no shutdown
+exit
+interface FastEthernet0/3
+ switchport mode trunk
+ switchport trunk native vlan 103
+ no shutdown
+exit
+interface FastEthernet0/4
+ switchport mode trunk
+ switchport trunk native vlan 103
+ no shutdown
+exit
+interface FastEthernet0/5
+ switchport mode trunk
+ switchport trunk native vlan 103
+ no shutdown
+exit
+end
+write memory
