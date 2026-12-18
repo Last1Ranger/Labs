@@ -1,0 +1,9 @@
+$ ssh -v -o UserKnownHostsFile=./known -o StrictHostKeyChecking=yes -F /dev/null -p 46697 -o PreferredAuthentications=password student@127.0.0.1 ip -br -4 addr show lo 
+ Authenticated to 127.0.0.1 ([127.0.0.1]:46697) using "password". lo               UNKNOWN        127.0.0.1/8 
+ exit 0
+$ ssh -v -o UserKnownHostsFile=./known -o StrictHostKeyChecking=yes -F /dev/null -p 46697 -o BatchMode=yes -i ./id_test student@127.0.0.1 ip -br -4 addr show lo 
+ Authenticated to 127.0.0.1 ([127.0.0.1]:46697) using "publickey". lo               UNKNOWN        127.0.0.1/8 
+ exit 0
+$ ssh -v -o UserKnownHostsFile=./known -o StrictHostKeyChecking=yes -F config -o BatchMode=yes lab ip -br -4 addr show lo 
+ Authenticated to 127.0.0.1 ([127.0.0.1]:46697) using "publickey". lo               UNKNOWN        127.0.0.1/8 
+ exit 0

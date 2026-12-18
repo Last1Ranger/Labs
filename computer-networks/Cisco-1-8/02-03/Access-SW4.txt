@@ -1,0 +1,10 @@
+enable
+configure terminal
+interface range FastEthernet0/2 - 3
+ switchport mode access
+ switchport access vlan 53
+ spanning-tree portfast
+ no shutdown
+ exit
+end
+write memory

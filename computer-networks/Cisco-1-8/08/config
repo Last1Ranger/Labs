@@ -1,0 +1,6 @@
+Host lab-server
+    HostName 192.168.56.10
+    User student
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519_lab
+    IdentitiesOnly yes

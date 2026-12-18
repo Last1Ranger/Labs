@@ -1,0 +1,31 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/jammy64"
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+  config.vm.provider "virtualbox" do |vb|
+    vb.memory = 1536
+    vb.cpus = 1
+  end
+  {"server" => 10, "client" => 11}.each do |name, id|
+    config.vm.define name do |machine|
+      machine.vm.hostname = "lab-#{name}"
+      machine.vm.network "private_network", ip: "192.168.56.#{id}"
+      machine.vm.provision "shell", inline: <<~SHELL
+        set -eu
+        apt-get update -qq
+        apt-get install -y openssh-#{name} iputils-ping
+        id student >/dev/null 2>&1 || useradd -m -s /bin/bash student
+      SHELL
+      if name == "server"
+        machine.vm.provision "shell", inline: <<~SHELL
+          set -eu
+          if ! grep -q '^Match User student Address 192.168.56.11$' /etc/ssh/sshd_config; then
+            printf '%s\\n' 'Match User student Address 192.168.56.11' '    PasswordAuthentication yes' '    PubkeyAuthentication yes' 'Match all' >> /etc/ssh/sshd_config
+          fi
+          sshd -t
+          systemctl enable --now ssh
+          systemctl reload ssh
+        SHELL
+      end
+    end
+  end
+end
